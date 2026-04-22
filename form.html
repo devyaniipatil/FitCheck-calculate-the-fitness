@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+    <style>
+body{
+font-family:Arial;
+background-color:#EFE9DB;
+}
+.navbar{
+display:flex;
+background:#192841;
+}
+.navbar a{
+color:#EFE9DB;
+padding:15px;
+text-decoration:none;
+}
+.navbar a:hover{
+background:#8D765B;
+}
+@media(max-width:600px)
+{
+.navbar
+{
+flex-direction:column;
+}
+}
+.navbar a.active {
+  background: #8D765B;
+  color: white;
+  font-weight: bold;
+  border-bottom: 3px solid #EFE9DB;
+}
+
+ .form-box {
+width:600px;
+height:400px;
+margin:auto;
+margin-top:80px;
+padding:20px;
+background:#C7A07A;;
+border-radius:10px;
+text-align:center;
+              }
+
+ input {
+       margin: 8px;
+    padding: 8px;
+     width: 90%;
+        }
+
+button{
+padding:10px 20px;
+background:#546a80;
+color:white;
+border:none;
+cursor:pointer;
+}
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+  <a href="index.html" >Home</a>
+<a href="form.html" class="active">Registration</a>
+<a href="education.html">Health Education</a>
+<a href="research.html">Research</a>
+<a href="about.html">About</a>
+</div>
+
+<div class="form-box">
+    <h2>Registration </h2>
+
+    <input type="text" id="name" placeholder="Name"><br>
+    <input type="text" id="phone" placeholder="Contact Number"><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <input type="password" id="cpass" placeholder="Confirm Password"><br>
+
+    <button onclick="registerUser()">Register</button>
+    <button onclick="goback()">Login</button>
+
+</div>
+<center>
+<h2> <i>---- <u> Registered Users </u> ----</i></h2>
+</center>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Sr No.</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+function goback() {
+ window.location.href="index.html";
+}
+
+function registerUser() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+
+    // simple validation
+    if (pass !== cpass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    users.push({
+        name: name,
+        phone: phone,
+        email: email
+        // password intentionally not shown in table (security 😉)
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    showUsers();
+
+    alert("Registered Successfully!");
+}
+
+function showUsers() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let output = "";
+
+    users.forEach((u,index) => {
+        output += `<tr>
+            <td>${index + 1}</td>
+            <td>${u.name}</td>
+            <td>${u.phone}</td>
+            <td>${u.email}</td>
+        </tr>`;
+    });
+
+    document.getElementById("tableBody").innerHTML = output;
+}
+
+window.onload = showUsers;
+
+</script>
+
+</body>
+</html>

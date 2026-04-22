@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Research</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background-color:#EFE9DB;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  background:#192841;
+}
+.navbar a{
+  color:#EFE9DB;
+  padding:15px;
+  text-decoration:none;
+}
+.navbar a:hover{
+  background:#8D765B;
+}
+.navbar a.active{
+  background:#8D765B;
+  font-weight:bold;
+  border-bottom:3px solid #EFE9DB;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:40px;
+}
+.header h1{
+  margin:0;
+}
+
+/* CONTENT */
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:#C19A6B;
+  width:300px;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.card h2{
+  margin-top:0;
+}
+
+/* FOOTER */
+footer{
+  display:flex;
+  justify-content:space-around;
+  background:#C19A6B;
+  padding:20px;
+  margin-top:30px;
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .navbar{
+    flex-direction:column;
+  }
+  .container{
+    flex-direction:column;
+    align-items:center;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="form.html">Registration</a>
+  <a href="education.html">Health Education</a>
+  <a href="research.html" class="active">Research</a>
+  <a href="about.html">About</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Research & Development</h1>
+  <h4>Latest health research and scientific advancements</h4>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <div class="card">
+    <h2>🧬 Medical Research</h2>
+    <p>Study of diseases, treatments, and innovations in healthcare to improve patient outcomes.</p>
+  </div>
+
+  <div class="card">
+    <h2>💊 Drug Development</h2>
+    <p>Research on new medicines and vaccines to fight infections and chronic diseases.</p>
+  </div>
+
+  <div class="card">
+    <h2>🦠 Public Health Studies</h2>
+    <p>Research focused on improving community health and preventing disease outbreaks.</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Data & Analysis</h2>
+    <p>Using data science and statistics to understand health trends and improve decision making.</p>
+  </div>
+
+  <div class="card">
+    <h2>🧪 Clinical Trials</h2>
+    <p>Testing new treatments on patients to ensure safety and effectiveness.</p>
+  </div>
+
+  <div class="card">
+    <h2>🌍 Global Health Research</h2>
+    <p>Research aimed at improving health conditions across different countries worldwide.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div>
+    <h3>VISIT US </h3>
+    <p><a href="https://www.bing.com/search?q=more+about+bmi&form=ANSPH1&refig=69e8c1fb961e45a08d3877f19013c1d4&pc=W251">Privacy Policy</a> </p>
+    <p>Accessibility</p>
+  </div>
+
+  <div>
+    <h3>Contact</h3>
+    <p>Email: fitcheck.bmi.@gmail.com</p>
+   <h3> ---------THANK YOU FOR VISITING US-----------</h3>
+  </div>
+<div>
+  <h3> Feedback</h3>
+  <p> Give Your Valuable Opinion Here</p>
+  <a href="feedbackxyz.com"> WriteHere.com </a>
+</div>
+
+
+</footer>
+</body>
+</html>

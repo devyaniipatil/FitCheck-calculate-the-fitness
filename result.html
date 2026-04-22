@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>BMI Result</title>
+<style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: rgb(152, 226, 255);
+      padding: 30px;
+      border-radius: 10px;
+      margin: auto; 
+    }
+    .fit { color: green; }
+    .under { color: orange; }
+    .over { color: red; }
+    .obese { color: darkred; }
+    p {
+      font-size: 18px;
+       font-color: black;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+}
+
+</style>
+
+ </head>
+
+<body background="#e6f0fa">
+
+<div class="card">
+
+  <h1>Your BMI Result</h1>
+    <p id="bmi"></p>
+    <p id="status"></p>
+    <p id="diet"></p>
+    <p id="exercise"></p>
+    <p id="sleep"></p>
+<button type="button" onclick="goOn()">More Info</button><br>
+<button type="button" onclick="goBack()">Back</button>
+</div>
+ <script>
+    const params = new URLSearchParams(window.location.search);
+      let height = params.get("height") / 100;
+ let weight = params.get("weight");
+     let age = params.get("age");
+
+    let bmi = weight / (height * height);
+
+    document.getElementById("bmi").innerText = "Your BMI is: " + bmi.toFixed(2);
+      let status = "";
+       let diet = "";
+      let exercise = "";
+      let sleep = "";
+      let statusClass = "";
+    if (bmi < 18.5) {
+      status = "Underweight ❗";
+      diet = "Milk, Eggs, Banana, Rice, Protein food";
+      exercise = "Light strength training";
+      sleep = "7-9 hours";
+      statusClass = "under";
+    } 
+    else if (bmi < 25) {
+      status = "You are Fit 👍";
+      diet = "Balanced diet (Roti, Dal, Veg, Fruits)";
+      exercise = "30 min daily workout";
+      sleep = "7-8 hours";
+      statusClass = "fit";
+    } 
+    else if (bmi < 30) {
+      status = "Overweight ⚠";
+      diet = "Avoid junk, eat salad & fruits";
+      exercise = "Running / cardio 45 min";
+      sleep = "7-8 hours";
+      statusClass = "over";
+    } 
+    else {
+      status = "Obese ❌";
+      diet = "Strict diet, avoid sugar & fast food";
+      exercise = "60 min daily workout";
+      sleep = "7-8 hours";
+      statusClass = "obese";
+    }
+
+    if (age < 18) {
+      diet += " + Growth foods";
+    } else if (age > 40) {
+      exercise = "Yoga + Walking recommended";
+    }
+ document.getElementById("status").innerText = status;
+    document.getElementById("status").classList.add(statusClass);
+
+    document.getElementById("diet").innerText = "Diet: " + diet;
+    document.getElementById("exercise").innerText = "Exercise: " + exercise;
+    document.getElementById("sleep").innerText = "Sleep: " + sleep;
+
+     function goBack() {
+            window.location.href="index.html";
+    }
+     function goOn() {
+      if(bmi < 18.5){window.location.href="underweight.html";
+           }
+      else if( bmi < 25) { window.location.href="fit.html";
+         }
+      else if(bmi < 30)  { window.location.href="over.html";
+        }
+      else { window.location.href="Obesity.html";
+
+        }
+     }
+
+    
+  </script>
+ 
+
+
+</body>
+</html>
